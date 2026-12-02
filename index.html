@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta http-equiv="content-security-policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' https:; connect-src 'self'; frame-src 'none'; form-action 'self' https://sendfox.com; base-uri 'none'">
+<title>Homepage Obelix</title>
+<link rel="canonical" href="https://dom1256.github.io/homepage-obelix-1-1/index.html">
+<meta property="og:title" content="Homepage Obelix">
+<meta property="og:url" content="https://dom1256.github.io/homepage-obelix-1-1/index.html">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="fonts/google-fb402834.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e3f0fb;
+    --bg-deep: #d2e6f7;
+    --card: #f6fbff;
+    --line: #bcd6ee;
+    --text: #22364d;
+    --muted: #5b7290;
+    --accent: #4f86c0;
+    --accent-soft: #a9c9ea;
+    --paw: #8fb5dc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--text);
+    line-height: 1.65;
+    background-color: var(--bg);
+    /* feines Tatzenmuster */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%238fb5dc' fill-opacity='0.22'%3E%3Cg transform='translate(36 42) rotate(-22)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-8' cy='-3' r='2.8'/%3E%3Ccircle cx='-3' cy='-8.5' r='2.8'/%3E%3Ccircle cx='3' cy='-8.5' r='2.8'/%3E%3Ccircle cx='8' cy='-3' r='2.8'/%3E%3C/g%3E%3Cg transform='translate(116 118) rotate(18)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-8' cy='-3' r='2.8'/%3E%3Ccircle cx='-3' cy='-8.5' r='2.8'/%3E%3Ccircle cx='3' cy='-8.5' r='2.8'/%3E%3Ccircle cx='8' cy='-3' r='2.8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  body.locked { overflow: hidden; }
+  .paw-icon { width: 1em; height: 1em; vertical-align: -0.12em; fill: currentColor; }
+
+  /* ---------- Eingangs-Hinweis ---------- */
+  .gate {
+    position: fixed; inset: 0; z-index: 100;
+    display: grid; place-items: center; padding: 24px;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(255,255,255,.7), transparent 60%),
+      linear-gradient(180deg, #cfe4f6, #b9d5ef);
+    transition: opacity .6s ease, visibility .6s ease;
+  }
+  .gate.hidden { opacity: 0; visibility: hidden; }
+  .gate-box {
+    max-width: 520px; width: 100%; text-align: center;
+    padding: 48px 36px 36px;
+    border: 1px solid var(--line); border-radius: 24px;
+    background: rgba(246,251,255,.92);
+    box-shadow: 0 30px 70px rgba(40,80,130,.18);
+    animation: rise .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+  .gate-photo { display: block; width: 100%; max-width: 260px; max-height: 38vh; object-fit: cover; aspect-ratio: 3 / 4; margin: 0 auto 22px; border-radius: 16px; border: 5px solid #fff; box-shadow: 0 14px 30px rgba(40,80,130,.2); transform: rotate(-2deg); }
+  .gate { overflow-y: auto; }
+  .gate-box { padding-top: 32px; }
+  .sign { width: 72px; height: 72px; margin: 0 auto 24px; animation: sway 3.5s ease-in-out infinite; transform-origin: 50% 0; }
+  @keyframes sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  .gate-label { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+  .gate-text { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: clamp(1.35rem, 4vw, 1.75rem); line-height: 1.35; margin-bottom: 32px; }
+  .gate-actions { display: flex; flex-direction: column; gap: 12px; }
+  .btn { font: inherit; font-weight: 600; cursor: pointer; padding: 14px 22px; border-radius: 12px; border: 1px solid transparent; transition: transform .15s ease, background .2s ease, border-color .2s ease; }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #3f74ad; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--muted); border-color: var(--line); }
+  .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+  .gate-bye { display: none; color: var(--muted); }
+  .gate-bye p { margin-bottom: 20px; }
+
+  /* ---------- Kopfzeile ---------- */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    padding: 16px clamp(20px, 5vw, 64px);
+    background: rgba(227,240,251,.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { font-family: "Fraunces", serif; font-weight: 800; font-size: 1.3rem; color: var(--text); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  nav a {
+    color: var(--muted); text-decoration: none; font-weight: 500;
+    padding: 6px 14px; border-radius: 999px; transition: background .2s, color .2s;
+  }
+  nav a:hover { color: var(--text); background: rgba(255,255,255,.6); }
+  nav a.active { background: var(--accent); color: #fff; }
+
+  /* ---------- Seiten ---------- */
+  .page { scroll-margin-top: 100vh; display: none; max-width: 1100px; margin: 0 auto; padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) 96px; animation: fade .45s ease both; }
+  .page.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } }
+
+  .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; display: flex; align-items: center; gap: 8px; }
+  h1 { font-family: "Fraunces", serif; font-weight: 800; font-size: clamp(2.3rem, 6.5vw, 4.4rem); line-height: 1.05; margin: 12px 0 24px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.6rem; margin-bottom: 12px; }
+  .lead { color: var(--muted); font-size: 1.12rem; max-width: 620px; }
+  .text p + p { margin-top: 1em; }
+  .text p { color: var(--text); }
+  .placeholder-note { color: var(--muted); font-style: italic; }
+
+  /* Tatzenspur als Trenner */
+  .trail { display: flex; gap: 18px; color: var(--paw); margin: 40px 0; opacity: .8; }
+  .trail svg { width: 18px; height: 18px; fill: currentColor; }
+  .trail svg:nth-child(odd) { transform: translateY(-6px) rotate(-12deg); }
+  .trail svg:nth-child(even) { transform: translateY(6px) rotate(12deg); }
+
+  /* Foto-Rahmen (Platzhalter) */
+  .photo {
+    position: relative; overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f3f9ff, #d6e8f8);
+    border: 2px dashed var(--accent-soft);
+    display: grid; place-items: center; text-align: center;
+    color: var(--muted); font-size: .95rem;
+    box-shadow: 0 12px 30px rgba(40,80,130,.08);
+  }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo .ph { padding: 16px; }
+  .photo .ph svg { width: 36px; height: 36px; fill: var(--paw); display: block; margin: 0 auto 8px; }
+  .photo.filled { border-style: solid; border-color: #fff; border-width: 6px; }
+
+  /* Startseite */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 48px; }
+  .card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 14px 30px rgba(40,80,130,.12); }
+  .card .num { font-family: "Fraunces", serif; color: var(--accent); }
+  .card h3 { margin: 6px 0; font-size: 1.15rem; }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  /* Startseite mit Foto-Hintergrund */
+  #start.page { max-width: none; padding: 0; }
+  #start .start-hero { position: relative; overflow: hidden; min-height: calc(100vh - 70px); }
+
+  /* Stimmen aus dem Bergli */
+  .voices { max-width: 1100px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) clamp(20px, 5vw, 64px) 96px; }
+  .voices-title { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 10px 0 6px; }
+  .voices-note { color: var(--muted); font-size: .92rem; font-style: italic; margin-bottom: 36px; }
+  .voice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .voice {
+    position: relative; margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    padding: 64px 28px 26px; box-shadow: 0 12px 30px rgba(40,80,130,.07);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .voice:nth-child(2) { transform: translateY(18px); }
+  .voice:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(40,80,130,.13); }
+  .voice-mark { position: absolute; top: 14px; left: 24px; font-family: "Fraunces", serif; font-size: 4.5rem; line-height: 1; color: var(--accent-soft); }
+  .voice blockquote { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 1.08rem; line-height: 1.6; color: var(--text); position: relative; }
+  .voice figcaption { display: flex; align-items: center; gap: 12px; font-size: .88rem; color: var(--muted); line-height: 1.35; }
+  .voice figcaption strong { color: var(--text); font-size: .98rem; }
+  .voice-avatar {
+    flex: none; width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 600; color: #fff; background: var(--accent);
+  }
+  .voice:nth-child(2) .voice-avatar { background: #7aa7d6; }
+  .voice:nth-child(3) .voice-avatar { background: #2f5f93; }
+  @media (max-width: 760px) { .voice:nth-child(2) { transform: none; } }
+
+  /* Kommentar-Knopf (Tally) */
+  .comment-cta { margin-top: 72px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: clamp(28px, 4vw, 44px); box-shadow: 0 12px 30px rgba(40,80,130,.07); }
+  .comment-cta h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); margin: 10px 0 8px; }
+  .comment-cta p { color: var(--muted); max-width: 520px; margin: 0 auto 24px; }
+  .comment-cta .eyebrow { justify-content: center; }
+  a.btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  #start .start-bg {
+    position: absolute; top: 0; right: 0; bottom: 0; width: 62%;
+    background: url("img/obelix-start.jpg") center 15% / cover no-repeat;
+  }
+  #start .start-bg::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--bg) 0%, rgba(227,240,251,.55) 22%, rgba(227,240,251,0) 50%);
+  }
+  #start .start-inner {
+    position: relative; max-width: 1100px; margin: 0 auto;
+    padding: clamp(64px, 10vw, 128px) clamp(20px, 5vw, 64px) 80px;
+  }
+  #start h1, #start .lead, #start .eyebrow { max-width: 520px; }
+  #start .comment-cta .eyebrow { max-width: none; }
+  #start .cards { margin-top: clamp(48px, 12vw, 140px); }
+  #start .card { background: rgba(246,251,255,.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  @media (max-width: 760px) {
+    #start .start-bg { width: 100%; bottom: auto; height: auto; aspect-ratio: 1080 / 1500; background-size: 100% auto; background-position: center top; }
+    #start .start-bg::after { background: linear-gradient(180deg, rgba(227,240,251,0) 55%, var(--bg) 100%); }
+    #start .start-inner { padding-top: 112vw; }
+    #start .cards { margin-top: 40px; }
+  }
+
+  /* Seite 2: Bild + Text */
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 56px); align-items: center; }
+  .split .photo { aspect-ratio: 4 / 5; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; padding-bottom: 40px; }
+  .duo .photo { margin: 0; aspect-ratio: 3 / 4; cursor: zoom-in; transition: transform .25s ease, box-shadow .25s ease; }
+  .duo .photo:nth-child(1) { transform: rotate(-2deg); }
+  .duo .photo:nth-child(2) { transform: translateY(40px) rotate(2deg); }
+  .duo .photo:hover { transform: translateY(-4px) rotate(0); box-shadow: 0 20px 40px rgba(40,80,130,.18); z-index: 1; }
+
+  /* Seite 1: Selbsteinschätzung – Fotogalerie + Text */
+  /* Triptychon: Hochformat | Querformat | Hochformat – gleiche Höhe, nichts abgeschnitten */
+  .gallery { display: grid; grid-template-columns: 3fr 5.333fr 3fr; gap: 18px; margin: 40px 0; align-items: start; }
+  .gallery .photo { margin: 0; cursor: zoom-in; transition: transform .25s ease, box-shadow .25s ease; }
+  .gallery .photo:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 20px 40px rgba(40,80,130,.18); }
+  .gallery .portrait { aspect-ratio: 3 / 4; }
+  .gallery .landscape { aspect-ratio: 4 / 3; }
+
+  /* Grossansicht */
+  .lightbox { position: fixed; inset: 0; z-index: 90; display: none; place-items: center; padding: 24px; background: rgba(34,54,77,.82); cursor: zoom-out; }
+  .lightbox.open { display: grid; }
+  .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 14px; border: 6px solid #fff; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+  #anmut .text p,
+  #ohren .row .text p,
+  #siesta .text-card p:not(.placeholder-note),
+  #kalte-tage .text p:not(.placeholder-note),
+  #gute-seele .text p:not(.placeholder-note),
+  #gute-seele .text-card p:not(.placeholder-note),
+  #spielen .text p:not(.placeholder-note),
+  #comic .text p:not(.placeholder-note),
+  #traurig .text p:not(.placeholder-note),
+  #selbsteinschaetzung .text-card p { font-family: "Fraunces", Georgia, serif; font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.6; }
+  .text-card { margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: clamp(24px, 4vw, 40px); max-width: 760px; }
+
+  /* Seite 3: Bilder und Text abwechselnd */
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 56px); align-items: center; margin-top: 56px; }
+  .row .photo { aspect-ratio: 4 / 3; }
+  #ohren .row { grid-template-columns: minmax(0, 420px) 1fr; }
+  #ohren .row.reverse { grid-template-columns: 1fr minmax(0, 420px); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 8px 0 48px; }
+  .pair .photo { margin: 0; aspect-ratio: 4 / 3; cursor: zoom-in; transition: transform .25s ease, box-shadow .25s ease; }
+  .pair .photo:nth-child(1) { transform: rotate(-1.5deg); }
+  .pair .photo:nth-child(2) { transform: translateY(24px) rotate(1.5deg); }
+  .pair .photo:hover { transform: translateY(-4px) rotate(0); box-shadow: 0 20px 40px rgba(40,80,130,.18); z-index: 1; }
+  @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } .pair .photo:nth-child(2) { transform: rotate(1.5deg); } }
+  #spielen .split .spielen-frame { margin: 0; aspect-ratio: 478 / 850; max-width: 380px; cursor: zoom-in; }
+  #gute-seele .split .extra-photo { aspect-ratio: 4 / 3; max-width: none; margin-top: 32px; transform: rotate(1.5deg); }
+  #gute-seele .split .extra-photo:hover { transform: rotate(0); }
+  #comic .comic-frame { margin: 0 auto; max-width: 900px; aspect-ratio: 1 / 1; cursor: zoom-in; }
+  #comic .comic-text { margin-top: 40px; }
+  #start .origin { max-width: 520px; margin-top: 18px; padding: 16px 18px; background: rgba(246,251,255,.88); border: 1px solid var(--line); border-radius: 14px; font-size: 1rem; color: var(--text); backdrop-filter: blur(6px); }
+  #kalte-tage .neighbor { margin-top: clamp(56px,8vw,96px); padding: clamp(28px,4vw,48px); background: var(--bg-deep); border-radius: 24px; }
+  #kalte-tage .neighbor h2 { font-size: clamp(1.9rem,4.5vw,3rem); margin-bottom: 28px; }
+  #kalte-tage .neighbor .photo { margin: 0; aspect-ratio: 3 / 4; max-width: 460px; transform: rotate(1.5deg); }
+  #abschied .text p { font-family: "Fraunces", Georgia, serif; font-size: clamp(1.1rem,2.2vw,1.3rem); line-height: 1.6; }
+  #abschied .split .photo { margin: 0; aspect-ratio: 3 / 4; max-width: 460px; cursor: zoom-in; }
+  #gute-seele .gs-more { margin-top: 56px; }
+  #traurig .split .photo,
+  #gute-seele .split .photo:not(.extra-photo),
+  #kalte-tage .split .photo { margin: 0; aspect-ratio: 3 / 4; max-width: 460px; cursor: zoom-in; }
+  #ohren .row .photo { margin: 0; aspect-ratio: 3 / 4; cursor: zoom-in; }
+  .row.reverse .photo { order: 2; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px clamp(20px, 5vw, 64px);
+    color: var(--muted); font-size: .9rem;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    background: rgba(227,240,251,.7);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .footer-links { display: inline-flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+  /* Rechtliches */
+  .legal { max-width: 820px; }
+  .legal h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin: 56px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+  .legal h3 { font-size: 1.08rem; margin: 28px 0 6px; color: var(--text); }
+  .legal p, .legal li { color: var(--text); }
+  .legal p + p { margin-top: .7em; }
+  .legal ul { margin: .6em 0 .8em 1.2em; }
+  .legal li + li { margin-top: .35em; }
+  .legal a { color: var(--accent); word-break: break-word; }
+  .legal .hint { color: var(--muted); font-size: .92rem; font-style: italic; }
+  .legal mark.fill { background: #fff3c4; color: #5a4300; padding: 1px 5px; border-radius: 5px; }
+  .legal-toc { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 0; }
+  .legal-toc a { background: var(--card); border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; text-decoration: none; font-weight: 500; }
+  .legal-toc a:hover { border-color: var(--accent); }
+  footer button { background: none; border: none; color: var(--accent); font: inherit; cursor: pointer; }
+  footer button:hover { text-decoration: underline; }
+
+  @media (max-width: 760px) {
+    .split, .row { grid-template-columns: 1fr; }
+    .row.reverse .photo { order: 0; }
+    #ohren .row, #ohren .row.reverse { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .gallery .landscape { grid-column: 1 / -1; order: -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- Wiederverwendbare Tatze -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="paw" viewBox="-12 -13 24 26">
+    <ellipse cx="0" cy="5" rx="7" ry="6"/>
+    <circle cx="-8" cy="-3" r="2.8"/><circle cx="-3" cy="-8.5" r="2.8"/>
+    <circle cx="3" cy="-8.5" r="2.8"/><circle cx="8" cy="-3" r="2.8"/>
+  </symbol>
+</svg>
+
+<!-- Eingangs-Hinweis: muss bei jedem Start bestätigt werden -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-text">
+  <div class="gate-box">
+    <img class="gate-photo" src="img/obelix-tuer.jpg" alt="Obelix im gallischen Kostüm mit Helm, Zöpfen und Hinkelstein klopft an eine alte Holztür">
+    <div id="gate-main">
+      <div class="gate-label">Hinweis</div>
+      <p class="gate-text" id="gate-text">Altersbeschränkt ist diese Seite nicht, doch Betreten auf eigene Gefahr.</p>
+      <div class="gate-actions">
+        <button class="btn btn-primary" id="accept">Verstanden – ich trete ein</button>
+        <button class="btn btn-ghost" id="decline">Lieber nicht</button>
+      </div>
+    </div>
+    <div class="gate-bye" id="gate-bye">
+      <p>Eine weise Entscheidung. Die Tür bleibt trotzdem offen, falls du es dir anders überlegst.</p>
+      <button class="btn btn-ghost" id="back">Zurück zum Hinweis</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <a class="logo" href="#start">Obelix<span>.</span></a>
+  <nav>
+    <a href="#start">Start</a>
+    <a href="#selbsteinschaetzung">Selbsteinschätzung</a>
+    <a href="#anmut">Anmut</a>
+    <a href="#ohren">Ohren</a>
+    <a href="#siesta">Siesta</a>
+    <a href="#kalte-tage">Kalte Tage</a>
+    <a href="#gute-seele">Gute Seele</a>
+    <a href="#spielen">Spielen</a>
+    <a href="#comic">Comic</a>
+    <a href="#traurig">Traurig</a>
+    <a href="#abschied">Abschied</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== Start ===== -->
+  <section class="page" id="start">
+    <div class="start-hero">
+    <div class="start-bg" role="img" aria-label="Obelix, eine getigerte Katze mit weisser Brust, blickt erwartungsvoll nach oben"></div>
+    <div class="start-inner">
+    <div class="eyebrow"><svg class="paw-icon"><use href="#paw"/></svg> Willkommen, mutige Seele</div>
+    <h1>Hier wird <em>ausprobiert</em>.</h1>
+    <p class="lead">Diese Homepage ist mein Spielplatz: Ideen, Fotos, Texte und vielleicht bald ein kleines Filmchen. Manches funktioniert, manches nicht – du wurdest gewarnt.</p>
+    <p class="origin">Entstanden ist diese Homepage durch einen Arbeitslosen, welcher total vernarrt in mich ist. In den KI-Kursen, welche er durch das FAU besuchen konnte, hat er sich in dieses neue Gebiet eingearbeitet. Also nicht alle Bilder sind wirklich so entstanden, wie sie nun sind. KI hat dazu auch einiges beigetragen.</p>
+    <div class="cards">
+      <a class="card" href="#selbsteinschaetzung"><h3>Selbsteinschätzung</h3><p>Obelix über sich selbst – mit königlichen Porträts.</p></a>
+      <a class="card" href="#anmut"><h3>Anmut</h3><p>Obelix in seinen entspanntesten Momenten.</p></a>
+      <a class="card" href="#ohren"><h3>Ohren</h3><p>Alles, was Obelix zu Ohren kommt.</p></a>
+      <a class="card" href="#siesta"><h3>Siesta</h3><p>Obelix' liebste Beschäftigung.</p></a>
+      <a class="card" href="#kalte-tage"><h3>Kalte Tage</h3><p>Wie Obelix dem Winter trotzt – und seine liebe Nachbarin.</p></a>
+      <a class="card" href="#gute-seele"><h3>Gute Seele</h3><p>Obelix von seiner liebsten Seite.</p></a>
+      <a class="card" href="#spielen"><h3>Spielen</h3><p>Obelix in Aktion.</p></a>
+      <a class="card" href="#comic"><h3>Comic</h3><p>Obelix mal ganz anders.</p></a>
+      <a class="card" href="#traurig"><h3>Traurig</h3><p>Auch ein Kater hat schwere Tage.</p></a>
+      <a class="card" href="#abschied"><h3>Abschied</h3><p>Obelix sagt Adieu.</p></a>
+    </div>
+    </div>
+    </div>
+
+    <!-- Stimmen aus dem Bergli (augenzwinkernd erfunden) -->
+    <div class="voices">
+      <div class="eyebrow"><svg class="paw-icon"><use href="#paw"/></svg> Stimmen aus dem Bergli</div>
+      <h2 class="voices-title">Was die Nachbarschaft über Obelix sagt</h2>
+      <p class="voices-note">Augenzwinkernd erfunden: Hier kommen Obelix' tierische Nachbarn zu Wort.</p>
+      <div class="voice-grid">
+        <figure class="voice">
+          <div class="voice-mark" aria-hidden="true">“</div>
+          <blockquote>Ich bin Frühaufsteherin und dachte lange, der Garten gehört um sechs Uhr morgens mir allein. Seit Obelix da ist, singe ich halt vom Dach aus. Ehrlich gesagt: Die Aussicht ist dort oben sowieso schöner.</blockquote>
+          <figcaption>
+            <span class="voice-avatar" aria-hidden="true">F</span>
+            <span><strong>Frieda</strong><br>Amsel, wohnt in der Hecke am Strassenrand</span>
+          </figcaption>
+        </figure>
+        <figure class="voice">
+          <div class="voice-mark" aria-hidden="true">“</div>
+          <blockquote>Mein Tag besteht aus Gassi, Fressen und Schlafen – und ich hab mich oft gefragt, ob das reicht. Dann sah ich Obelix stundenlang auf seinem warmen Fenstersims. Seither weiss ich: Ein gutes Plätzchen ist schon das halbe Glück.</blockquote>
+          <figcaption>
+            <span class="voice-avatar" aria-hidden="true">B</span>
+            <span><strong>Bruno</strong><br>Dackel, 9 Jahre, Erdgeschoss links</span>
+          </figcaption>
+        </figure>
+        <figure class="voice">
+          <div class="voice-mark" aria-hidden="true">“</div>
+          <blockquote>Ich ziehe seit Jahren meine Runden im Aquarium, und manchmal fühlt sich das ziemlich einsam an. Jetzt kommt dieser Kater und schaut mir zu, als wäre ich das Spannendste auf der Welt. Ein bisschen mulmig ist mir schon – aber ich fühle mich endlich gesehen.</blockquote>
+          <figcaption>
+            <span class="voice-avatar" aria-hidden="true">S</span>
+            <span><strong>Sissi</strong><br>Skalar, Aquarium im Altersheim</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Kommentar-Knopf: öffnet das Tally-Formular -->
+      <div class="comment-cta">
+        <div class="eyebrow"><svg class="paw-icon"><use href="#paw"/></svg> Deine Meinung</div>
+        <h2>Was sagst du zu Obelix?</h2>
+        <p>Lob, Kritik oder ein Gruss an den Kater vom Bergli: Hinterlass mir einen Kommentar.</p>
+        <a class="btn btn-primary" href="https://tally.so/r/WJ50gP" target="_blank" rel="noopener"><svg class="paw-icon"><use href="#paw"/></svg> Kommentar schreiben</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Seite 1: Selbsteinschätzung ===== -->
+  <section class="page" id="selbsteinschaetzung">
+    <h1>Selbsteinschätzung</h1>
+    <div class="gallery">
+      <figure class="photo filled portrait"><img src="img/katze-portraet.jpg" alt="Königliche Tabbykatze mit Krone und rotem Samtgewand im Renaissance-Porträt"></figure>
+      <figure class="photo filled landscape"><img src="img/katze-kissen.jpg" alt="Königliche Tabbykatze mit Hermelinmantel liegt auf einem roten Kissen, im Hintergrund ein Schloss"></figure>
+      <figure class="photo filled portrait"><img src="img/katze-zepter.jpg" alt="Königliche Tabbykatze mit Krone und goldenem Zepter auf dem Thron"></figure>
+    </div>
+    <div class="text-card text">
+      <p>Ich bin Obelix, der Regent des Bergli-Quartiers. Im Gegensatz zu meinen Vorfahren regiere ich nicht durch Gewalt. Ich habe dazu viel subtilere Methoden. Ich wickle fast alle um meinen Finger. Ein bisschen Schnurren, ein lieber und treuherziger Blick, um die Beine streichen und schon schmelzen die Herzen dahin.</p>
+    </div>
+  </section>
+
+  <!-- ===== Seite 2: Bild mit Text ===== -->
+  <section class="page" id="anmut">
+    <h1>Anmut</h1>
+    <div class="split">
+      <div class="duo">
+        <figure class="photo filled"><img src="img/obelix-schlaefrig.jpg" alt="Obelix döst mit geschlossenen Augen, ganz nah fotografiert"></figure>
+        <figure class="photo filled"><img src="img/obelix-bett.jpg" alt="Obelix liegt entspannt auf einem weissen Bettlaken, die weissen Pfoten vor sich"></figure>
+      </div>
+      <div class="text">
+        <p>Welche Anmut, bin ich nicht ein ganz besonders hübsches Exemplar der Felis-catus-Familie? Ich kann so treuherzig schauen, habe ein strahlend weisses Foulard. Und vier samtweiche weisse Pfötchen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Seite 3: Bilder und Text ===== -->
+  <section class="page" id="ohren">
+    <h1>Ohren</h1>
+
+    <div class="row">
+      <figure class="photo filled"><img src="img/obelix-ohren.jpg" alt="Obelix schaut mit aufgestellten Ohren direkt in die Kamera"></figure>
+      <div class="text"><p>Es gibt Leute, die meinen, ich hätte viel zu lange Ohren, oder abschätzig Fledermausohren.</p></div>
+    </div>
+    <div class="trail" aria-hidden="true">
+      <svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg>
+    </div>
+    <div class="row reverse">
+      <figure class="photo filled"><img src="img/obelix-schlaefrig.jpg" alt="Obelix döst mit geschlossenen Augen, die Ohren entspannt"></figure>
+      <div class="text"><h2>Tolle Lauscher</h2><p>Ich sehe dies ganz anders. Mit diesen beiden Ohren kann ich jedes noch so leise Geräusch wahrnehmen und sogar exakt orten. Ich höre jedoch nur, was ich will. Auf das Öffnen von Futter bin ich zum Beispiel extrem empfindlich. Befehle ignoriere ich prinzipiell das erste Mal, es sei denn, ich finde dies eine wirklich tolle Sache.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== Seite 4: Siesta ===== -->
+  <section class="page" id="siesta">
+    <h1>Siesta</h1>
+    <div class="pair">
+      <figure class="photo filled"><img src="img/obelix-siesta-bauch.jpg" alt="Obelix schläft auf dem Rücken, Bauch nach oben, eine Pfote in die Luft gestreckt"></figure>
+      <figure class="photo filled"><img src="img/obelix-siesta-pfoten.jpg" alt="Obelix schläft zusammengerollt auf der Seite, die weissen Pfoten mit den rosa Ballen nach vorne"></figure>
+    </div>
+    <div class="text-card text">
+      <p>Ein kleines Nickerchen zu machen ist einfach toll. Am liebsten natürlich auf einem weichen Bett. Da strecke ich doch alle meine viere von mir. Habt ihr die wunderschönen Pfotenballen gesehen? Damit kann ich mich bei Bedarf beinahe lautlos anschleichen.</p>
+    </div>
+  </section>
+
+  <!-- ===== Seite 5: Kalte Tage ===== -->
+  <section class="page" id="kalte-tage">
+    <h1>Kalte Tage</h1>
+    <div class="split">
+      <figure class="photo filled"><img src="img/obelix-fenster.jpg" alt="Obelix sitzt auf dem Fenstersims über der Heizung und blickt in die Kamera, draussen ein Ziegeldach im Herbst"></figure>
+      <div class="text">
+        <p>Ich mag es gerne wohlig warm. An kalten und nassen Tagen gibt es nichts Schöneres als in der Wohnung meiner lieben Nachbarin auf dem Fenstersims über dem Radiator zu relaxen, die warme Luft streicht von unten her über meinen Körper und ich kann dazu trockenen Fusses beobachten, was im Quartier läuft.</p>
+      </div>
+    </div>
+
+    <div class="neighbor">
+      <h2>Liebe Nachbarin</h2>
+      <div class="split">
+        <div class="text">
+          <p>Ich habe eine sehr liebe Nachbarin. Die ist genau nach meinem Geschmack. Sie versteht mich. Wenn ich an ihre Türe klopfe, wird mir geöffnet und sie strahlt richtig vor Freude. Sie spielt mit mir, wenn mir danach ist. Sie lässt mich aber auch in Ruhe mein Nickerchen machen. Sehne ich mich nach Abenteuern im Freien, dann öffnet sie mir alle Türen. Leider ist sie krank und doktert schon lange. Ich hoffe, dass sie bald wieder gesund wird, das ist ein ganz grosser Wunsch von mir.</p>
+        </div>
+        <figure class="photo filled"><img src="img/obelix-nachbarin.jpg" alt="Obelix sitzt auf der Fussmatte und klopft mit der Pfote an die Wohnungstür seiner Nachbarin"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Seite 6: Gute Seele ===== -->
+  <section class="page" id="gute-seele">
+    <h1>Gute Seele</h1>
+    <div class="split">
+      <figure class="photo filled"><img src="img/obelix-unterwegs.jpg" alt="Obelix ist auf der Strasse unterwegs, von der Seite fotografiert"></figure>
+      <div class="text">
+        <p>Entschuldigung, ich muss weiter. Ich habe einen wichtigen Auftrag. Ich gehe in die beiden Altersheime in der Nähe. Da hat es so viele alte, einsame und traurige Menschen. Die blühen so richtig auf, wenn ich sie besuche. Das macht auch mich glücklich.</p>
+        <figure class="photo filled extra-photo"><img src="img/obelix-aquarium.jpg" alt="Obelix liegt auf dem Boden vor einem Aquarium und beobachtet die Fische"></figure>
+      </div>
+    </div>
+    <div class="text-card text gs-more">
+      <p>PS: In einem der beiden Altersheime hat es auch noch ein wunderschönes Aquarium. Diesen kleinen Fischen könnte ich stundenlang zusehen. Das wäre doch die richtige Portion für einen kleinen Snack zwischendurch.</p>
+    </div>
+  </section>
+
+  <!-- ===== Seite 7: Spielen ===== -->
+  <section class="page" id="spielen">
+    <h1>Spielen</h1>
+    <div class="split">
+      <figure class="photo filled spielen-frame">
+        <img src="img/obelix-spielen-poster.jpg" alt="Obelix spielt Give me five mit einer Hand">
+      </figure>
+      <div class="text">
+        <p>Ich bin auch ein ganz verspielter Kater. Give me five mag ich ganz besonders. Dabei kann es vorkommen, dass ich in der Hitze des Gefechts vergesse, meine Krallen einzufahren. Ich bitte die Betroffenen um Entschuldigung, es ist nie böse Absicht dahinter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Comic ===== -->
+  <section class="page" id="comic">
+    <h1>Comic</h1>
+    <figure class="photo filled comic-frame"><img src="img/obelix-comic.jpg" alt="Comic in sechs Bildern: Obelix, der Kater vom Bergli, erzählt von seinen Streifzügen durchs Quartier, vom Chillen auf dem Fenstersims über Luzern und davon, dass er nun in eine WG umziehen soll"></figure>
+    <div class="text-card text comic-text">
+      <p>Die Idee für dieses kleine Comic entstand aus dem FAU-Kurs «Richtig prompten mit ChatGPT &amp; Co.». Da hat der Verfasser die ersten Schritte in KI geübt. Ich glaube, er war ganz angetan und fasziniert von den Möglichkeiten dieser neuen Technik. Er sah aber auch die Risiken von Missbrauch und die Vernichtung von Arbeitsstellen damit.</p>
+    </div>
+  </section>
+
+  <!-- ===== Seite 8: Traurig ===== -->
+  <section class="page" id="traurig">
+    <h1>Traurig</h1>
+    <div class="split">
+      <figure class="photo filled"><img src="img/obelix-traurig.jpg" alt="Obelix steht am Strassenrand und schaut mit gesenktem Blick traurig nach unten"></figure>
+      <div class="text">
+        <p>Ich bin so traurig. Ich muss leider umziehen, mein geliebtes Bergli verlassen. Ich bin so glücklich im Bergli, das Quartier ist ruhig und friedlich. Ich kenne jeden Winkel im Quartier und weiss ganz genau, wo was läuft. Es soll in eine WG gehen. Oh nein, wie kann man nur, keine Ruhe mehr... Am neuen Ort muss ich mir wieder mein Netzwerk neu aufbauen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Abschied ===== -->
+  <section class="page" id="abschied">
+    <h1>Abschied</h1>
+    <div class="split">
+      <figure class="photo filled"><img src="img/obelix-abschied.jpg" alt="Obelix steht traurig am Strassenrand neben einem kleinen alten Koffer mit Namensschild"></figure>
+      <div class="text">
+        <p>Ja, Abschied tut so weh. Hoffentlich hat mein «Chef» eine gute WG ausgesucht, ohne Rüpel, die einen so majestätischen Kater wie mich nicht zu schätzen wissen. Auch ohne Tussis, die in einer übelriechenden Parfümwolke daherkommen. Ein Parfüm kann angenehm sein, aber zu viel des Guten löst bei mir Migräne aus. Schön wäre auch eine Katzenklappe und eine Katzenleiter ins Freie. Damit könnte ich jederzeit raus und rein. Da würde ich sogar überlegen, ob ich einen Chip akzeptiere. Ich möchte mich noch recht herzlich bedanken bei meiner lieben Nachbarin. Sie hat mir so viele schöne Stunden beschert. Ich wünsche ihr gute Besserung und hoffe, sie bald wieder im neuen Quartier zu sehen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Rechtliches: Impressum & Datenschutz ===== -->
+  <section class="page legal" id="rechtliches">
+    <h1>Rechtliches</h1>
+    <p class="lead">Impressum und Datenschutzerklärung dieser Website. Stand: 19. November 2026</p>
+
+    <div class="legal-toc" role="navigation" aria-label="Inhalt">
+      <a href="#rechtliches" data-jump="impressum">Impressum</a>
+      <a href="#rechtliches" data-jump="datenschutz">Datenschutzerklärung</a>
+    </div>
+
+    <!-- ---------- IMPRESSUM ---------- -->
+    <h2 id="impressum">Impressum</h2>
+
+    <h3>Verantwortlich für diese Website</h3>
+    <p>
+      Dominik Reichmuth<br>
+      Brunnmattstrasse 4<br>
+      6048 Horw<br>
+      Schweiz
+    </p>
+    <p>E-Mail: <a href="mailto:domare@bluewin.ch">domare@bluewin.ch</a></p>
+    <p class="hint">Falls du später unter einem Firmennamen auftrittst: Firmenname, Rechtsform und UID-Nummer <mark class="fill">[CHE-xxx.xxx.xxx]</mark> hier ergänzen.</p>
+
+    <h3>Haftung für Inhalte</h3>
+    <p>Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Ich übernehme jedoch keine Gewähr für Richtigkeit, Vollständigkeit und Aktualität. Soweit gesetzlich zulässig, hafte ich nicht für Schäden, die aus der Nutzung dieser Website entstehen.</p>
+
+    <h3>Haftung für Links</h3>
+    <p>Diese Website kann Links zu Websites Dritter enthalten. Auf deren Inhalte habe ich keinen Einfluss, deshalb bin ich dafür nicht verantwortlich. Für die Inhalte verlinkter Seiten ist immer deren Betreiber zuständig.</p>
+
+    <h3>Urheberrechte</h3>
+    <p>Texte, Fotos und Videos auf dieser Website gehören Dominik Reichmuth, sofern nicht anders angegeben. Wer sie kopieren oder weiterverwenden möchte, braucht vorher meine schriftliche Erlaubnis.</p>
+
+    <!-- ---------- DATENSCHUTZ ---------- -->
+    <h2 id="datenschutz">Datenschutzerklärung</h2>
+    <p>Der Schutz deiner Daten ist mir wichtig. Hier erkläre ich in einfachen Worten, welche Personendaten beim Besuch dieser Website bearbeitet werden, wozu und wer sie erhält. Grundlage ist das Schweizer Datenschutzgesetz (DSG, oft «nDSG» genannt).</p>
+
+    <h3>1. Wer ist verantwortlich?</h3>
+    <p>Verantwortlich für die Datenbearbeitung ist Dominik Reichmuth, Brunnmattstrasse 4, 6048 Horw, Schweiz, E-Mail: <a href="mailto:domare@bluewin.ch">domare@bluewin.ch</a>. Bei Fragen zum Datenschutz kannst du dich jederzeit an diese Adresse wenden.</p>
+
+    <h3>2. Welche Daten werden bearbeitet?</h3>
+    <p>Je nachdem, wie du die Website nutzt, können folgende Daten anfallen:</p>
+    <ul>
+      <li><strong>Technische Daten</strong> beim Aufruf der Seite: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem.</li>
+      <li><strong>Kontaktdaten</strong>, wenn du mir schreibst: Name, E-Mail-Adresse und deine Nachricht.</li>
+      <li><strong>Newsletter-Daten</strong>, wenn du dich anmeldest: E-Mail-Adresse, allenfalls Vorname, Zeitpunkt der Anmeldung und Bestätigung.</li>
+    </ul>
+    <p>Ich verkaufe keine Daten und nutze sie nicht für Werbung durch Dritte.</p>
+
+    <h3>3. Hosting</h3>
+    <p>Diese Website wird bei GitHub, Inc. (USA) betrieben. Beim Aufruf der Seite verarbeitet der Anbieter automatisch technische Daten (siehe Punkt 2), damit die Website angezeigt werden kann und sicher läuft. Datenschutzerklärung des Anbieters: <a href="https://github.com/" rel="noopener">https://github.com/</a>.</p>
+
+    <h3>4. Schriftarten (Google Fonts)</h3>
+    <p>Für die Darstellung der Schriften lädt diese Website Schriftarten von Google Fonts (Google LLC, USA). Dabei wird deine IP-Adresse an Google übermittelt. Zweck ist eine einheitliche und gut lesbare Darstellung. Mehr dazu: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.</p>
+
+    <h3>5. Kontakt per E-Mail oder Kontaktformular</h3>
+    <p>Wenn du mir eine E-Mail schreibst oder das Kontaktformular nutzt, verwende ich deine Angaben nur, um deine Anfrage zu beantworten. Die Daten lösche ich, sobald sie dafür nicht mehr nötig sind, ausser es bestehen gesetzliche Aufbewahrungspflichten. Das Kommentarformular wird mit dem Dienst Tally (Tally BV, Belgien) betrieben. Was du dort eingibst, speichert Tally für mich. Mehr dazu: <a href="https://tally.so/help/privacy-policy" rel="noopener">tally.so/help/privacy-policy</a>.</p>
+
+    <h3>6. Newsletter (SendFox)</h3>
+    <p>Für den Newsletter nutze ich den Dienst SendFox (<mark class="fill">[Betreiberfirma und Adresse gemäss Datenschutzerklärung von SendFox prüfen und einsetzen]</mark>, USA). Wenn du dich anmeldest, werden deine E-Mail-Adresse und allenfalls dein Vorname bei SendFox gespeichert.</p>
+    <ul>
+      <li><strong>Anmeldung:</strong> Nach der Anmeldung erhältst du eine E-Mail, in der du die Anmeldung bestätigst (Double-Opt-in). Erst dann bekommst du den Newsletter.</li>
+      <li><strong>Auswertung:</strong> SendFox kann erfassen, ob ein Newsletter geöffnet und welche Links angeklickt wurden. Das hilft mir, den Newsletter zu verbessern.</li>
+      <li><strong>Abmeldung:</strong> Du kannst dich jederzeit über den Link am Ende jedes Newsletters abmelden. Deine Daten werden danach gelöscht.</li>
+    </ul>
+    <p>Datenschutzerklärung von SendFox: <mark class="fill">[Link einsetzen]</mark></p>
+
+    <h3>7. Eingebettete Videos (YouTube / Vimeo)</h3>
+    <p>Auf dieser Website können Videos von YouTube (Google LLC, USA, bzw. Google Ireland Ltd.) oder Vimeo (Vimeo.com, Inc., USA) eingebettet sein. Sobald du ein solches Video ansiehst, wird eine Verbindung zu den Servern des Anbieters hergestellt. Dabei erhält der Anbieter mindestens deine IP-Adresse und die Information, welche Seite du besucht hast. Bist du gleichzeitig bei YouTube oder Vimeo eingeloggt, kann der Anbieter den Besuch deinem Konto zuordnen.</p>
+    <p>YouTube-Videos binde ich nach Möglichkeit im «erweiterten Datenschutzmodus» (youtube-nocookie.com) ein. Mehr dazu: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> und <a href="https://vimeo.com/privacy" rel="noopener">vimeo.com/privacy</a>.</p>
+
+    <h3>8. Cookies</h3>
+    <p>Diese Website selbst setzt keine Cookies zu Werbe- oder Analysezwecken. Eingebundene Dienste (z. B. YouTube, Vimeo oder SendFox) können jedoch eigene Cookies setzen. Du kannst Cookies in den Einstellungen deines Browsers jederzeit löschen oder blockieren.</p>
+
+    <h3>9. Datenübermittlung ins Ausland</h3>
+    <p>Einige der genannten Anbieter haben ihren Sitz in den USA. Deshalb können deine Daten dorthin übermittelt werden. Ich achte darauf, dass dabei ein angemessener Schutz besteht, zum Beispiel weil der Anbieter unter dem Swiss-U.S. Data Privacy Framework zertifiziert ist oder weil von der Schweiz anerkannte Standardvertragsklauseln verwendet werden.</p>
+
+    <h3>10. Wie lange werden Daten gespeichert?</h3>
+    <p>Ich speichere Personendaten nur so lange, wie es für den jeweiligen Zweck nötig ist oder das Gesetz es verlangt. Danach werden sie gelöscht.</p>
+
+    <h3>11. Deine Rechte</h3>
+    <p>Du hast nach dem Datenschutzgesetz insbesondere folgende Rechte:</p>
+    <ul>
+      <li><strong>Auskunft:</strong> zu erfahren, ob und welche Daten über dich bearbeitet werden.</li>
+      <li><strong>Berichtigung:</strong> falsche Daten korrigieren zu lassen.</li>
+      <li><strong>Löschung</strong> und <strong>Widerspruch:</strong> die Bearbeitung zu stoppen und Daten löschen zu lassen, soweit keine gesetzliche Pflicht dagegen spricht.</li>
+      <li><strong>Datenherausgabe:</strong> deine Daten in einem gängigen elektronischen Format zu erhalten.</li>
+    </ul>
+    <p>Schreib mir dafür einfach an <a href="mailto:domare@bluewin.ch">domare@bluewin.ch</a>. Zudem kannst du dich beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) beschweren: <a href="https://www.edoeb.admin.ch" rel="noopener">www.edoeb.admin.ch</a>.</p>
+
+    <h3>12. Datensicherheit</h3>
+    <p>Die Verbindung zu dieser Website ist verschlüsselt (HTTPS). Ich treffe angemessene technische und organisatorische Massnahmen, um deine Daten vor Verlust und unbefugtem Zugriff zu schützen.</p>
+
+    <h3>13. Änderungen</h3>
+    <p>Ich kann diese Datenschutzerklärung anpassen, wenn sich die Website oder die Rechtslage ändert. Es gilt jeweils die hier veröffentlichte Fassung.</p>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto in Grossansicht"><img alt=""></div>
+
+<footer>
+  <span><svg class="paw-icon"><use href="#paw"/></svg> Homepage Obelix</span>
+  <span class="footer-links"><a href="#rechtliches">Impressum &amp; Datenschutz</a> · <button id="reshow">Hinweis erneut anzeigen</button></span>
+</footer>
+
+<script>
+  // ---- Eingangs-Hinweis ----
+  const gate = document.getElementById('gate');
+  const gateMain = document.getElementById('gate-main');
+  const bye = document.getElementById('gate-bye');
+  function showGate() {
+    gateMain.style.display = 'block';
+    bye.style.display = 'none';
+    gate.classList.remove('hidden');
+    document.body.classList.add('locked');
+    document.getElementById('accept').focus();
+  }
+  document.getElementById('accept').addEventListener('click', () => {
+    gate.classList.add('hidden');
+    document.body.classList.remove('locked');
+  });
+  document.getElementById('decline').addEventListener('click', () => {
+    gateMain.style.display = 'none';
+    bye.style.display = 'block';
+  });
+  document.getElementById('back').addEventListener('click', showGate);
+  document.getElementById('reshow').addEventListener('click', () => { window.scrollTo({ top: 0 }); showGate(); });
+  document.getElementById('accept').focus();
+
+  // ---- Seitenwechsel über #name ----
+  const pages = ['start', 'selbsteinschaetzung', 'anmut', 'ohren', 'siesta', 'kalte-tage', 'gute-seele', 'spielen', 'comic', 'traurig', 'abschied', 'rechtliches'];
+  function route() {
+    const id = location.hash.slice(1);
+    const current = pages.includes(id) ? id : 'start';
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === current));
+    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    window.scrollTo({ top: 0 });
+  }
+  // ---- Grossansicht der Fotos ----
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('.gallery img, .duo img, #ohren .row img, #kalte-tage .photo img, .pair img, #gute-seele .photo img, #spielen .photo img, #traurig .photo img, #comic .photo img, #abschied .photo img').forEach(img => {
+    img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' });
+  }));
+  window.addEventListener('hashchange', route);
+  window.addEventListener('load', () => setTimeout(() => window.scrollTo(0, 0), 0));
+  route();
+</script>
+</body>
+</html>
